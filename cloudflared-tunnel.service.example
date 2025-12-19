@@ -1,0 +1,22 @@
+[Unit]
+Description=Cloudflare Tunnel via Terraform
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# UPDATE: Set WorkingDirectory to your terraform directory
+WorkingDirectory=/path/to/your/terraform/directory
+# UPDATE: Set ExecStart to your start script location
+ExecStart=/bin/bash /path/to/your/terraform/directory/start-tunnel.sh
+# UPDATE: Set ExecStop to your terraform directory
+ExecStop=/usr/bin/terraform destroy -auto-approve
+# UPDATE: Set User to your username
+User=your-username
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
