@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your actual values
+# DO NOT commit terraform.tfvars to git as it contains sensitive data
+
+tunnel_token   = "your-cloudflare-tunnel-token-here"
+container_name = "cloudflared-tunnel"
