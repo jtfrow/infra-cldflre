@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+# CONFIGURATION - Update these paths for your environment
+TERRAFORM_DIR="/path/to/your/terraform/directory"
+
+# Navigate to the terraform directory
+cd "${TERRAFORM_DIR}"
+
+# Initialize terraform if needed
+terraform init
+
+# Apply the terraform configuration
+terraform apply -auto-approve
+
+echo "Cloudflare tunnel started successfully"
